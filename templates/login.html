@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Login | ElectroStore{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-dark mb-2">Selamat Datang</h2>
+            <p class="text-muted">Silakan masuk ke akun Anda</p>
+        </div>
+
+        <form method="POST">
+            <div class="mb-4 position-relative">
+                <i class="fa-solid fa-user position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input type="text" name="username" class="form-control ps-5" placeholder="Username" required>
+            </div>
+            <div class="mb-4 position-relative">
+                <i class="fa-solid fa-lock position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input type="password" name="password" class="form-control ps-5" placeholder="Password" required>
+            </div>
+
+            <button class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow-sm mb-3">Masuk</button>
+            
+            <p class="text-center text-muted mt-3 mb-0">
+                Belum punya akun? <a href="/register" class="text-primary fw-medium text-decoration-none">Daftar sekarang</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

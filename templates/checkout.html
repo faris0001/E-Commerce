@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout | ElectroStore{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5" style="max-width:800px;">
+    <div class="card-premium p-5 shadow-lg">
+        <h2 class="fw-bold mb-4">Checkout Produk</h2>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="img-fluid rounded shadow-sm" style="object-fit: cover; height: 180px; width: 100%;">
+            </div>
+            <div class="col-md-8">
+                <h4 class="fw-bold">{{ product.name }}</h4>
+                <p class="text-muted">{{ product.description }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fs-5 fw-bold text-primary">Rp {{ "{:,.0f}".format(product.price).replace(',', '.') }}</span>
+                    <span class="badge bg-light text-dark border px-3 py-2">Stok: {{ product.stock }}</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 text-muted">
+
+        <form method="POST">
+            <label class="fw-medium mb-2">Jumlah Pembelian</label>
+            <div class="input-group mb-4">
+                <input type="number" name="quantity" class="form-control" min="1" max="{{ product.stock }}" value="1" required>
+            </div>
+
+            <button class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow-sm">
+                Bayar Sekarang
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

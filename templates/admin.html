@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin | ElectroStore{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="fw-bold"><i class="fa-solid fa-gauge text-primary me-2"></i>Dashboard Admin</h2>
+    </div>
+
+    <!-- Inventory Management -->
+    <div class="card-premium p-4 shadow-sm mb-5">
+        <h4 class="fw-bold mb-4 border-bottom pb-2">Inventory Management</h4>
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead>
+                    <tr>
+                        <th>Produk</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td class="fw-bold">{{ product.name }}</td>
+                        <td class="text-primary fw-medium">Rp {{ "{:,.0f}".format(product.price).replace(',', '.') }}</td>
+                        <td>
+                            {% if product.stock > 10 %}
+                                <span class="badge bg-success px-3 py-2 rounded-pill">{{ product.stock }} Unit</span>
+                            {% elif product.stock > 0 %}
+                                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">{{ product.stock }} Unit (Menipis)</span>
+                            {% else %}
+                                <span class="badge bg-danger px-3 py-2 rounded-pill">Habis</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Last-Mile Delivery -->
+    <div class="card-premium p-4 shadow-sm mb-5">
+        <h4 class="fw-bold mb-4 border-bottom pb-2">Last-Mile Delivery</h4>
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead>
+                    <tr>
+                        <th>Produk</th>
+                        <th>User</th>
+                        <th>Status Pengiriman</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td class="fw-bold">{{ order.product_name }}</td>
+                        <td>{{ order.username }}</td>
+                        <td>
+                            {% if order.delivery_status == 'Diproses' %}
+                                <span class="badge badge-status-pending px-3 py-2 rounded-pill">{{ order.delivery_status }}</span>
+                            {% elif order.delivery_status == 'Dikirim' %}
+                                <span class="badge bg-info text-dark px-3 py-2 rounded-pill">{{ order.delivery_status }}</span>
+                            {% else %}
+                                <span class="badge badge-status-lunas px-3 py-2 rounded-pill">{{ order.delivery_status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="/update-delivery/{{ order.id }}/Dikirim" class="btn btn-outline-primary btn-sm rounded-start-pill">
+                                    <i class="fa-solid fa-truck-fast me-1"></i> Dikirim
+                                </a>
+                                <a href="/update-delivery/{{ order.id }}/Sampai" class="btn btn-outline-success btn-sm rounded-end-pill">
+                                    <i class="fa-solid fa-check-double me-1"></i> Sampai
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">Belum ada pesanan masuk.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Reverse Logistics -->
+    <div class="card-premium p-4 shadow-sm mb-5">
+        <h4 class="fw-bold mb-4 border-bottom pb-2">Reverse Logistics (Retur)</h4>
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Alasan Retur</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in returns %}
+                    <tr>
+                        <td class="fw-bold text-primary">#{{ item.order_id }}</td>
+                        <td>{{ item.reason }}</td>
+                        <td><span class="badge bg-warning text-dark px-3 py-2 rounded-pill">{{ item.status }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center py-4 text-muted">Belum ada pengajuan retur.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
